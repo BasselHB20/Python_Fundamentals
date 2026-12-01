@@ -9,6 +9,10 @@ students = [
 ]
 
 def exploring_the_data(students):
+    if not students:
+        print("No students found.")
+        return 0
+    
     # 1. Print the name of the first student and the name of the last student
     print(f"The first student name is: {students[0]['name']}, and the last student name is: {students[-1]['name']}")
     # 2. Print Rim's scores.
@@ -43,6 +47,9 @@ def filtering(students):
     
                     
 def aggregating(students):
+    if not students:
+        print("No students found.")
+        return 0
     # 1. Calculate the average age of all students
     sum_Age = 0
     for student in students:
@@ -96,10 +103,17 @@ def filter_by_track(students, track):
 # print(filter_by_track(students, 'Data'))
 
 def average_score(student):
-    return sum(student['scores']) / len(student['scores'])
+    scores = student.get('scores', [])
+    if not scores:
+        return 0
+    return sum(scores) / len(scores)
     
     
 def top_student(students):
+    
+    if not students:
+        return "", 0
+    
     max_average = 0
     max_student = ""
     best_student = max(students, key=lambda student: student['scores'])
@@ -108,6 +122,13 @@ def top_student(students):
     return max_student, max_average
 
 def summary(students):
+    if not students:
+        return {
+            "total_students": 0,
+            "average_age": 0,
+            "track": set(),
+        }
+        
     new_dict = dict()
     new_dict["total_students"] = len(students)
     new_dict["average_age"] = round(sum([student['age'] for student in students]) / len(students),2)
@@ -119,6 +140,9 @@ def summary(students):
 
 # Bonus — Mini Data Pipeline
 def report(students, min_hours):
+    if not students:
+        return []
+    
     stud = [student for student in students if student['hours_studied']>= min_hours]
     students_scores = []
     for i in stud:
